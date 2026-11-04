@@ -1,0 +1,120 @@
+---
+import { navItems } from '../../data/navigation';
+import { siteConfig } from '../../data/site';
+import PawIcon from '../icons/PawIcon.astro';
+import Button from '../ui/Button.astro';
+---
+
+<header class="header">
+  <div class="container nav-wrap">
+    <a class="brand" href="#inicio" aria-label={`${siteConfig.name}, inicio`}>
+      <span class="brand-mark" aria-hidden="true">
+        <PawIcon size={24} />
+      </span>
+      <span>{siteConfig.name}</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navegación principal">
+      {
+        navItems.map((item) => (
+          <a href={item.href}>{item.label}</a>
+        ))
+      }
+    </nav>
+
+    <Button href="#contacto" variant="orange">
+      Agendar cita
+    </Button>
+  </div>
+</header>
+
+<style>
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid rgba(24, 61, 53, 0.08);
+    background: rgba(248, 246, 239, 0.94);
+    backdrop-filter: blur(14px);
+  }
+
+  .nav-wrap {
+    min-height: 82px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    font: 800 1.3rem "Manrope", sans-serif;
+    letter-spacing: -0.04em;
+  }
+
+  .brand-mark {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 15px;
+    background: var(--green);
+    color: white;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+
+  .nav-links a {
+    color: #53645c;
+    font-size: 0.91rem;
+    font-weight: 600;
+    transition: color 0.15s ease;
+  }
+
+  .nav-links a:hover {
+    color: var(--orange);
+  }
+
+  @media (max-width: 650px) {
+    .nav-wrap {
+      min-height: 70px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .brand {
+      font-size: 1.13rem;
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+    }
+
+    .nav-links {
+      order: 3;
+      width: 100%;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 0 0 12px;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+    }
+
+    .nav-wrap :global(.button) {
+      min-height: 41px;
+      padding: 0 15px;
+      font-size: 0.82rem;
+    }
+  }
+</style>
+

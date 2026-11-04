@@ -1,0 +1,38 @@
+---
+interface Props {
+  class?: string;
+  center?: boolean;
+}
+
+const { class: className = '', center = false } = Astro.props;
+---
+
+<span class={`eyebrow ${center ? 'eyebrow-center' : ''} ${className}`.trim()}>
+  <slot />
+</span>
+
+<style>
+  .eyebrow {
+    margin-bottom: 16px;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--green);
+    font-size: 0.77rem;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before {
+    width: 24px;
+    height: 2px;
+    content: "";
+    background: var(--orange);
+  }
+
+  .eyebrow-center {
+    justify-content: center;
+  }
+</style>
+

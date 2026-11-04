@@ -1,0 +1,54 @@
+---
+import Eyebrow from './Eyebrow.astro';
+
+interface Props {
+  eyebrow?: string;
+  title: string;
+  subtitle?: string;
+  center?: boolean;
+  class?: string;
+}
+
+const {
+  eyebrow,
+  title,
+  subtitle,
+  center = false,
+  class: className = ''
+} = Astro.props;
+---
+
+<div class={`section-heading ${center ? 'text-center' : ''} ${className}`.trim()}>
+  {eyebrow && <Eyebrow center={center}>{eyebrow}</Eyebrow>}
+  <h2>{title}</h2>
+  {subtitle && <p>{subtitle}</p>}
+</div>
+
+<style>
+  .section-heading {
+    max-width: 650px;
+  }
+
+  .text-center {
+    margin: 0 auto 38px;
+    text-align: center;
+  }
+
+  h2 {
+    margin-bottom: 14px;
+    font-size: clamp(2rem, 3.6vw, 3.15rem);
+    letter-spacing: -0.05em;
+  }
+
+  p {
+    color: var(--muted);
+    font-size: 1.05rem;
+  }
+
+  @media (max-width: 650px) {
+    .text-center {
+      margin-bottom: 27px;
+    }
+  }
+</style>
+

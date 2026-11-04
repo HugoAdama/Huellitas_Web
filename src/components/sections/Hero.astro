@@ -1,0 +1,240 @@
+---
+import { siteConfig } from '../../data/site';
+import ArrowRightIcon from '../icons/ArrowRightIcon.astro';
+import HeartIcon from '../icons/HeartIcon.astro';
+import PawIcon from '../icons/PawIcon.astro';
+import Button from '../ui/Button.astro';
+import Eyebrow from '../ui/Eyebrow.astro';
+---
+
+<section class="container hero">
+  <div class="hero-content">
+    <Eyebrow>Cuidado que se siente en casa</Eyebrow>
+    <h1>Su salud merece <em>todo nuestro cariño.</em></h1>
+    <p class="hero-copy">
+      Acompañamos a tu familia con atención veterinaria cercana, explicaciones claras y cuidados pensados para cada mascota.
+    </p>
+    <div class="hero-actions">
+      <Button href={siteConfig.contact.whatsappUrl} variant="orange" target="_blank" rel="noopener noreferrer">
+        Agendar por WhatsApp
+        <ArrowRightIcon />
+      </Button>
+      <Button href="#servicios" variant="outline">
+        Ver servicios
+      </Button>
+    </div>
+    <div class="hero-meta">
+      <span class="tiny-paws" aria-hidden="true">
+        <PawIcon size={15} />
+        <PawIcon size={15} />
+        <PawIcon size={15} />
+      </span>
+      <span>Atención amable para perros y gatos</span>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <img
+      class="hero-photo"
+      src="/images/veterinaria-hero.webp"
+      width="1600"
+      height="900"
+      fetchpriority="high"
+      decoding="async"
+      alt="Veterinaria profesional atendiendo a un perro en una clínica luminosa y acogedora"
+    />
+    <div class="photo-scribble" aria-hidden="true">
+      bienestar<br />con cariño
+    </div>
+    <div class="floating-note">
+      <span class="note-icon" aria-hidden="true">
+        <HeartIcon size={22} />
+      </span>
+      <div>
+        <strong>Un trato cercano</strong>
+        <span>para toda la familia</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    padding: 68px 0 78px;
+    display: grid;
+    grid-template-columns: 1fr 0.94fr;
+    align-items: center;
+    gap: clamp(38px, 7vw, 88px);
+  }
+
+  .hero-content {
+    animation: rise-in 0.7s both;
+  }
+
+  h1 {
+    max-width: 620px;
+    margin-bottom: 20px;
+    font-size: clamp(2.75rem, 5.5vw, 5rem);
+    letter-spacing: -0.065em;
+  }
+
+  h1 em {
+    color: var(--green);
+    font-style: normal;
+  }
+
+  .hero-copy {
+    max-width: 500px;
+    margin-bottom: 28px;
+    color: var(--muted);
+    font-size: 1.08rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 13px;
+  }
+
+  .hero-meta {
+    margin-top: 27px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #66766e;
+    font-size: 0.86rem;
+  }
+
+  .tiny-paws {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--orange);
+  }
+
+  .hero-visual {
+    min-height: 485px;
+    position: relative;
+  }
+
+  .hero-photo {
+    width: 100%;
+    height: 485px;
+    object-fit: cover;
+    object-position: 50% 45%;
+    border-radius: 48% 48% 30px 30px;
+    box-shadow: var(--shadow);
+    animation: photo-in 0.8s 0.08s both;
+  }
+
+  .photo-scribble {
+    position: absolute;
+    top: 24px;
+    right: -22px;
+    width: 84px;
+    height: 84px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(24, 61, 53, 0.09);
+    border-radius: 50%;
+    background: var(--paper);
+    color: var(--orange);
+    font: 700 0.72rem "Manrope", sans-serif;
+    text-align: center;
+    transform: rotate(9deg);
+    animation: bob 5s 1s ease-in-out infinite;
+  }
+
+  .floating-note {
+    position: absolute;
+    left: -38px;
+    bottom: 28px;
+    max-width: 245px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    border: 1px solid rgba(24, 61, 53, 0.07);
+    border-radius: 18px;
+    background: var(--paper);
+    box-shadow: var(--shadow);
+    animation: note-in 0.65s 0.3s both;
+  }
+
+  .note-icon {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 14px;
+    background: #fff0e7;
+    color: var(--orange);
+  }
+
+  .floating-note strong {
+    display: block;
+    font: 700 0.89rem "Manrope", sans-serif;
+  }
+
+  .floating-note span {
+    color: var(--muted);
+    font-size: 0.76rem;
+  }
+
+  @media (max-width: 900px) {
+    .hero {
+      gap: 38px;
+    }
+
+    .hero-visual {
+      min-height: 410px;
+    }
+
+    .hero-photo {
+      height: 410px;
+    }
+  }
+
+  @media (max-width: 650px) {
+    .hero {
+      padding: 43px 0 38px;
+      grid-template-columns: 1fr;
+      gap: 29px;
+    }
+
+    h1 {
+      font-size: clamp(2.65rem, 12vw, 3.7rem);
+    }
+
+    .hero-copy {
+      font-size: 1rem;
+    }
+
+    .hero-visual {
+      min-height: 340px;
+      margin: 0 8px;
+    }
+
+    .hero-photo {
+      height: 340px;
+      border-radius: 47% 47% 24px 24px;
+    }
+
+    .floating-note {
+      left: -8px;
+      bottom: 15px;
+      padding: 12px 14px;
+    }
+
+    .photo-scribble {
+      right: -8px;
+      top: 12px;
+      width: 68px;
+      height: 68px;
+      font-size: 0.62rem;
+    }
+  }
+</style>
+

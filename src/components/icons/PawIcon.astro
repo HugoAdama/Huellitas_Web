@@ -1,0 +1,29 @@
+---
+interface Props {
+  class?: string;
+  size?: number | string;
+}
+
+const { class: className = '', size = 24 } = Astro.props;
+---
+
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.8"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  class={className}
+  aria-hidden="true"
+>
+  <path d="M12 20c-3.7 0-6-2.1-6-4.6 0-2.1 2.2-3.8 6-3.8s6 1.7 6 3.8c0 2.5-2.3 4.6-6 4.6Z" />
+  <ellipse cx="5.2" cy="8.5" rx="2" ry="2.7" />
+  <ellipse cx="10" cy="5.4" rx="2" ry="2.7" />
+  <ellipse cx="15" cy="5.4" rx="2" ry="2.7" />
+  <ellipse cx="19" cy="8.5" rx="2" ry="2.7" />
+</svg>
+

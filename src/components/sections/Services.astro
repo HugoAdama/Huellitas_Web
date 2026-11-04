@@ -1,0 +1,76 @@
+---
+import { servicesData } from '../../data/services';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ServiceCard from '../ui/ServiceCard.astro';
+---
+
+<section class="container section services reveal" id="servicios">
+  <SectionHeading
+    eyebrow="Nuestros servicios"
+    title="Cuidados para acompañarlo en cada etapa"
+    subtitle="Consulta las opciones disponibles y elige la atención que tu mascota necesita."
+    center={true}
+  />
+
+  <div class="service-grid">
+    {
+      servicesData.map((service, index) => (
+        <div style={`--delay: ${index * 0.06}s`} class="service-wrapper">
+          <ServiceCard service={service} />
+        </div>
+      ))
+    }
+  </div>
+
+  <p class="service-footnote">
+    Los servicios, disponibilidad y precios deben confirmarse directamente con la veterinaria.
+  </p>
+</section>
+
+<style>
+  .section {
+    padding: 80px 0;
+  }
+
+  .services {
+    padding-top: 54px;
+  }
+
+  .service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .service-wrapper {
+    transition-delay: var(--delay);
+  }
+
+  .service-footnote {
+    margin: 20px 0 0;
+    color: #7b857f;
+    text-align: center;
+    font-size: 0.78rem;
+  }
+
+  @media (max-width: 900px) {
+    .service-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 650px) {
+    .section {
+      padding: 58px 0;
+    }
+
+    .services {
+      padding-top: 45px;
+    }
+
+    .service-grid {
+      gap: 11px;
+    }
+  }
+</style>
+

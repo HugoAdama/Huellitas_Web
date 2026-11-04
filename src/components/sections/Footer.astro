@@ -1,0 +1,62 @@
+---
+import { siteConfig } from '../../data/site';
+import PawIcon from '../icons/PawIcon.astro';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="container footer">
+  <a class="brand" href="#inicio" aria-label={`${siteConfig.name}, volver al inicio`}>
+    <span class="brand-mark" aria-hidden="true">
+      <PawIcon size={20} />
+    </span>
+    <span>{siteConfig.name} Veterinaria</span>
+  </a>
+  <p>© {currentYear} {siteConfig.name} Veterinaria · Lima, Perú</p>
+  <p>Cuidado y bienestar integral para tu mascota.</p>
+</footer>
+
+<style>
+  .footer {
+    padding: 0 0 27px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    color: #77827b;
+    font-size: 0.8rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ink);
+    font: 800 1.05rem "Manrope", sans-serif;
+    letter-spacing: -0.04em;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--green);
+    color: white;
+  }
+
+  .footer p {
+    margin: 0;
+  }
+
+  @media (max-width: 650px) {
+    .footer {
+      padding-bottom: 88px;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+    }
+  }
+</style>
+

@@ -1,0 +1,29 @@
+---
+import { siteConfig } from '../../data/site';
+---
+
+<aside class="topline" aria-label="Aviso de atención">
+  <strong>{siteConfig.topline.highlight}</strong> · {siteConfig.topline.text}
+</aside>
+
+<style>
+  .topline {
+    padding: 8px 20px;
+    background: var(--ink);
+    color: #eff8ed;
+    text-align: center;
+    font-size: 0.78rem;
+    letter-spacing: 0.035em;
+  }
+
+  .topline strong {
+    color: #ffd4bc;
+  }
+
+  @media (max-width: 650px) {
+    .topline {
+      font-size: 0.7rem;
+    }
+  }
+</style>
+

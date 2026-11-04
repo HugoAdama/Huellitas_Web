@@ -1,0 +1,95 @@
+---
+import { bookingStepsData } from '../../data/steps';
+import SectionHeading from '../ui/SectionHeading.astro';
+---
+
+<section class="container booking reveal">
+  <SectionHeading
+    eyebrow="Reservar es sencillo"
+    title="Tres pasos para organizar su visita"
+    subtitle="Si es su primera consulta, puedes escribirnos antes para resolver tus dudas."
+    center={true}
+  />
+
+  <div class="booking-grid">
+    {
+      bookingStepsData.map((step) => (
+        <article class="booking-step">
+          <span class="step-number">{step.step}</span>
+          <div class="step-content">
+            <h3>{step.title}</h3>
+            <p>{step.description}</p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .booking {
+    padding: 82px 0;
+  }
+
+  .booking-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .booking-step {
+    padding: 24px;
+    border-radius: 20px;
+    background: #f0ede3;
+  }
+
+  .step-number {
+    width: 39px;
+    height: 39px;
+    margin-bottom: 17px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--ink);
+    color: white;
+    font: 700 0.9rem "Manrope", sans-serif;
+  }
+
+  h3 {
+    margin-bottom: 8px;
+    font-size: 1rem;
+  }
+
+  p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  @media (max-width: 650px) {
+    .booking {
+      padding: 57px 0;
+    }
+
+    .booking-grid {
+      grid-template-columns: 1fr;
+      gap: 11px;
+    }
+
+    .booking-step {
+      padding: 19px;
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      column-gap: 13px;
+    }
+
+    .step-number {
+      margin-bottom: 0;
+    }
+
+    .step-content h3 {
+      margin: 1px 0 4px;
+    }
+  }
+</style>
+

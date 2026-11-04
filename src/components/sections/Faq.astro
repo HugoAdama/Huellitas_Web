@@ -1,0 +1,112 @@
+---
+import { faqsData } from '../../data/faqs';
+import Eyebrow from '../ui/Eyebrow.astro';
+---
+
+<section class="container faq reveal" id="preguntas">
+  <div class="faq-heading">
+    <Eyebrow>Antes de venir</Eyebrow>
+    <h2>Preguntas frecuentes</h2>
+    <p>Información útil para preparar la visita de tu mascota.</p>
+  </div>
+
+  <div class="faq-list">
+    {
+      faqsData.map((faq) => (
+        <details>
+          <summary>{faq.question}</summary>
+          <p>{faq.answer}</p>
+        </details>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .faq {
+    padding: 70px 0 82px;
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 60px;
+    border-top: 1px solid var(--line);
+  }
+
+  .faq-heading h2 {
+    margin-bottom: 14px;
+    font-size: clamp(2rem, 3.6vw, 3.15rem);
+    letter-spacing: -0.05em;
+  }
+
+  .faq-heading p {
+    color: var(--muted);
+  }
+
+  .faq-list {
+    display: grid;
+    gap: 10px;
+  }
+
+  details {
+    padding: 17px 20px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--paper);
+    transition: border-color 0.2s ease;
+  }
+
+  details:hover {
+    border-color: #cbdace;
+  }
+
+  summary {
+    cursor: pointer;
+    font-weight: 700;
+    list-style: none;
+    position: relative;
+    padding-right: 24px;
+    user-select: none;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
+  }
+
+  summary::after {
+    content: "+";
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--green);
+    font-size: 1.35rem;
+    line-height: 1;
+    font-family: inherit;
+    font-weight: 500;
+  }
+
+  details[open] summary::after {
+    content: "−";
+  }
+
+  details p {
+    margin: 12px 26px 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  @media (max-width: 900px) {
+    .faq {
+      gap: 34px;
+    }
+  }
+
+  @media (max-width: 650px) {
+    .faq {
+      padding: 54px 0;
+      grid-template-columns: 1fr;
+      gap: 22px;
+    }
+  }
+</style>
+

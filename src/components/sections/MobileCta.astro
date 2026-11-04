@@ -1,0 +1,42 @@
+---
+import { siteConfig } from '../../data/site';
+import ArrowRightIcon from '../icons/ArrowRightIcon.astro';
+import Button from '../ui/Button.astro';
+---
+
+<div class="mobile-cta-wrapper">
+  <Button
+    href={siteConfig.contact.whatsappUrl}
+    variant="orange"
+    class="mobile-cta-btn"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    Agendar por WhatsApp
+    <ArrowRightIcon />
+  </Button>
+</div>
+
+<style>
+  .mobile-cta-wrapper {
+    display: none;
+  }
+
+  @media (max-width: 650px) {
+    .mobile-cta-wrapper {
+      position: fixed;
+      z-index: 15;
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+      display: flex;
+    }
+
+    .mobile-cta-wrapper :global(.mobile-cta-btn) {
+      width: 100%;
+      min-height: 52px;
+      box-shadow: 0 8px 24px rgba(24, 61, 53, 0.22);
+    }
+  }
+</style>
+

@@ -1,0 +1,91 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'green' | 'orange' | 'outline';
+  class?: string;
+  target?: string;
+  rel?: string;
+  type?: 'button' | 'submit' | 'reset';
+  [key: string]: any;
+}
+
+const {
+  href,
+  variant = 'green',
+  class: className = '',
+  target,
+  rel,
+  type = 'button',
+  ...rest
+} = Astro.props;
+
+const variantClass = {
+  green: '',
+  orange: 'button-orange',
+  outline: 'button-outline'
+}[variant];
+
+const combinedClasses = `button ${variantClass} ${className}`.trim();
+---
+
+{
+  href ? (
+    <a href={href} class={combinedClasses} target={target} rel={rel} {...rest}>
+      <slot />
+    </a>
+  ) : (
+    <button type={type} class={combinedClasses} {...rest}>
+      <slot />
+    </button>
+  )
+}
+
+<style>
+  .button {
+    min-height: 50px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--green);
+    color: white;
+    font: 700 0.94rem "DM Sans", sans-serif;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .button:hover {
+    transform: translateY(-2px);
+    background: var(--ink);
+    box-shadow: 0 9px 22px rgba(24, 61, 53, 0.18);
+  }
+
+  .button :global(svg) {
+    width: 18px;
+    height: 18px;
+  }
+
+  .button-outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid rgba(24, 61, 53, 0.22);
+  }
+
+  .button-outline:hover {
+    color: white;
+    background: var(--ink);
+  }
+
+  .button-orange {
+    background: var(--orange);
+  }
+
+  .button-orange:hover {
+    background: #d96348;
+  }
+</style>
+
