@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <rect width="64" height="64" rx="18" fill="#31765f" />
-  <g transform="translate(14, 14)" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M18 30c-5.5 0-9-3.2-9-6.9 0-3.2 3.3-5.7 9-5.7s9 2.5 9 5.7c0 3.7-3.5 6.9-9 6.9Z" fill="#ffffff" />
-    <ellipse cx="7.8" cy="12.8" rx="3" ry="4" fill="#ffffff" />
-    <ellipse cx="15" cy="8.1" rx="3" ry="4" fill="#ffffff" />
-    <ellipse cx="22.5" cy="8.1" rx="3" ry="4" fill="#ffffff" />
-    <ellipse cx="28.5" cy="12.8" rx="3" ry="4" fill="#ffffff" />
-  </g>
+  <rect width="64" height="64" rx="18" fill="#2c6e58" />
+  <rect x="2" y="2" width="60" height="60" rx="16" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5" />
+  <path d="M32 51c-7.5 0-12.5-4.3-12.5-9.4 0-4.4 4.7-8.1 12.5-8.1s12.5 3.7 12.5 8.1c0 5.1-5 9.4-12.5 9.4Z" fill="#fffdf9" />
+  <ellipse cx="16.5" cy="29.5" rx="4.4" ry="5.8" transform="rotate(-16 16.5 29.5)" fill="#fffdf9" />
+  <ellipse cx="26.2" cy="21.5" rx="4.5" ry="6.2" transform="rotate(-6 26.2 21.5)" fill="#fffdf9" />
+  <ellipse cx="37.8" cy="21.5" rx="4.5" ry="6.2" transform="rotate(6 37.8 21.5)" fill="#fffdf9" />
+  <ellipse cx="47.5" cy="29.5" rx="4.4" ry="5.8" transform="rotate(16 47.5 29.5)" fill="#fffdf9" />
+  <path d="M32 46.8s-4.8-2.9-4.8-6.1a2.6 2.6 0 0 1 4.8-1.4 2.6 2.6 0 0 1 4.8 1.4c0 3.2-4.8 6.1-4.8 6.1Z" fill="#e06d4f" />
 </svg>

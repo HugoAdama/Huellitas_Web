@@ -24,7 +24,7 @@ const ogImageUrl = Astro.site
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#f8f6ef" />
+    <meta name="theme-color" content="#f7f4ec" />
     <meta name="generator" content={Astro.generator} />
 
     <!-- Open Graph / Meta -->
@@ -34,7 +34,8 @@ const ogImageUrl = Astro.site
     <meta property="og:image" content={ogImageUrl} />
 
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
-    <link rel="icon" href={`${base}/favicon.ico`} />
+    <link rel="icon" href={`${base}/favicon.ico`} sizes="32x32" />
+    <link rel="apple-touch-icon" href={`${base}/apple-touch-icon.png`} />
 
     <title>{title}</title>
   </head>
