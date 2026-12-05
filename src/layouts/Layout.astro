@@ -11,6 +11,11 @@ const {
   title = siteConfig.title,
   description = siteConfig.description
 } = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const ogImageUrl = Astro.site
+  ? new URL(`${base}/images/og-huellitas.jpg`, Astro.site).toString()
+  : `${base}/images/og-huellitas.jpg`;
 ---
 
 <!doctype html>
@@ -26,10 +31,10 @@ const {
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content="/images/og-huellitas.jpg" />
+    <meta property="og:image" content={ogImageUrl} />
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <link rel="icon" href={`${base}/favicon.ico`} />
 
     <title>{title}</title>
   </head>
