@@ -1,21 +1,27 @@
 ---
 import { faqsData } from '../../data/faqs';
+import ChevronDownIcon from '../icons/ChevronDownIcon.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
 ---
 
-<section class="container faq reveal" id="preguntas">
+<section class="container faq reveal" id="preguntas" aria-labelledby="faq-heading">
   <div class="faq-heading">
     <Eyebrow>Antes de venir</Eyebrow>
-    <h2>Preguntas frecuentes</h2>
-    <p>Información útil para preparar la visita de tu mascota.</p>
+    <h2 id="faq-heading">Preguntas frecuentes</h2>
+    <p>Información útil para preparar la visita de tu perro o gato con total tranquilidad.</p>
   </div>
 
   <div class="faq-list">
     {
       faqsData.map((faq) => (
-        <details>
-          <summary>{faq.question}</summary>
-          <p>{faq.answer}</p>
+        <details class="faq-item">
+          <summary class="faq-summary">
+            <span class="faq-chevron" aria-hidden="true">
+              <ChevronDownIcon size={18} />
+            </span>
+            <span>{faq.question}</span>
+          </summary>
+          <p class="faq-answer">{faq.answer}</p>
         </details>
       ))
     }
@@ -24,80 +30,108 @@ import Eyebrow from '../ui/Eyebrow.astro';
 
 <style>
   .faq {
-    padding: 70px 0 82px;
+    padding: 74px 0 88px;
     display: grid;
-    grid-template-columns: 0.8fr 1.2fr;
-    gap: 60px;
+    grid-template-columns: 0.78fr 1.22fr;
+    gap: 64px;
     border-top: 1px solid var(--line);
   }
 
   .faq-heading h2 {
     margin-bottom: 14px;
-    font-size: clamp(2rem, 3.6vw, 3.15rem);
-    letter-spacing: -0.05em;
+    font-size: clamp(2rem, 3.6vw, 3.1rem);
   }
 
   .faq-heading p {
     color: var(--muted);
+    font-size: 1rem;
   }
 
   .faq-list {
     display: grid;
-    gap: 10px;
+    gap: 12px;
+    align-content: start;
   }
 
-  details {
-    padding: 17px 20px;
+  .faq-item {
+    padding: 18px 22px;
     border: 1px solid var(--line);
-    border-radius: 16px;
+    border-radius: 20px;
     background: var(--paper);
-    transition: border-color 0.2s ease;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
-  details:hover {
-    border-color: #cbdace;
+  .faq-item:hover,
+  .faq-item[open] {
+    border-color: #c8dacb;
+    box-shadow: var(--shadow-sm);
   }
 
-  summary {
+  .faq-summary {
     cursor: pointer;
     font-weight: 700;
+    font-size: 1rem;
     list-style: none;
-    position: relative;
-    padding-right: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
     user-select: none;
+    color: var(--ink);
   }
 
-  summary::-webkit-details-marker {
+  .faq-summary::-webkit-details-marker {
     display: none;
   }
 
-  summary::after {
-    content: "+";
-    position: absolute;
-    right: 0;
-    top: 50%;
-    transform: translateY(-50%);
+  .faq-chevron {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--mint);
     color: var(--green);
-    font-size: 1.35rem;
-    line-height: 1;
-    font-family: inherit;
-    font-weight: 500;
+    rotate: -90deg;
   }
 
-  details[open] summary::after {
-    content: "−";
+  .faq-item[open] > .faq-summary .faq-chevron {
+    rotate: 0deg;
+    background: var(--green);
+    color: white;
   }
 
-  details p {
-    margin: 12px 26px 0 0;
+  .faq-item::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  .faq-item:not([open])::details-content {
+    block-size: 0;
+  }
+
+  .faq-answer {
+    margin: 14px 0 2px 42px;
     color: var(--muted);
-    font-size: 0.9rem;
-    line-height: 1.6;
+    font-size: 0.94rem;
+    line-height: 1.65;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .faq-chevron {
+      transition: rotate 0.22s ease, background-color 0.22s ease, color 0.22s ease;
+    }
+
+    .faq-item::details-content {
+      transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out, display 0.28s ease-in-out;
+      transition-behavior: allow-discrete;
+    }
   }
 
   @media (max-width: 900px) {
     .faq {
-      gap: 34px;
+      gap: 36px;
     }
   }
 
@@ -105,8 +139,15 @@ import Eyebrow from '../ui/Eyebrow.astro';
     .faq {
       padding: 54px 0;
       grid-template-columns: 1fr;
-      gap: 22px;
+      gap: 24px;
+    }
+
+    .faq-item {
+      padding: 16px 18px;
+    }
+
+    .faq-answer {
+      margin-left: 0;
     }
   }
 </style>
-

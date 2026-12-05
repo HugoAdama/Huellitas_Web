@@ -8,7 +8,7 @@ const currentYear = new Date().getFullYear();
 <footer class="container footer">
   <a class="brand" href="#inicio" aria-label={`${siteConfig.name}, volver al inicio`}>
     <span class="brand-mark" aria-hidden="true">
-      <PawIcon size={20} />
+      <PawIcon size={18} />
     </span>
     <span>{siteConfig.name} Veterinaria</span>
   </a>
@@ -18,13 +18,14 @@ const currentYear = new Date().getFullYear();
 
 <style>
   .footer {
-    padding: 0 0 27px;
+    padding: 20px 0 34px;
+    border-top: 1px solid var(--line);
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 20px;
-    color: #77827b;
-    font-size: 0.8rem;
+    color: #6d7a73;
+    font-size: 0.82rem;
   }
 
   .brand {
@@ -32,8 +33,9 @@ const currentYear = new Date().getFullYear();
     align-items: center;
     gap: 10px;
     color: var(--ink);
-    font: 800 1.05rem "Manrope", sans-serif;
-    letter-spacing: -0.04em;
+    font-family: var(--font-display);
+    font-size: 1.12rem;
+    font-weight: 700;
   }
 
   .brand-mark {
@@ -41,7 +43,7 @@ const currentYear = new Date().getFullYear();
     height: 34px;
     display: grid;
     place-items: center;
-    border-radius: 12px;
+    border-radius: 11px;
     background: var(--green);
     color: white;
   }
@@ -52,11 +54,10 @@ const currentYear = new Date().getFullYear();
 
   @media (max-width: 650px) {
     .footer {
-      padding-bottom: 88px;
+      padding-bottom: 92px;
       flex-direction: column;
       align-items: flex-start;
       gap: 10px;
     }
   }
 </style>
-

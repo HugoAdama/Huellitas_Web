@@ -7,6 +7,7 @@ interface Props {
   subtitle?: string;
   center?: boolean;
   class?: string;
+  id?: string;
 }
 
 const {
@@ -14,41 +15,41 @@ const {
   title,
   subtitle,
   center = false,
-  class: className = ''
+  class: className = '',
+  id
 } = Astro.props;
 ---
 
 <div class={`section-heading ${center ? 'text-center' : ''} ${className}`.trim()}>
   {eyebrow && <Eyebrow center={center}>{eyebrow}</Eyebrow>}
-  <h2>{title}</h2>
+  <h2 id={id}>{title}</h2>
   {subtitle && <p>{subtitle}</p>}
 </div>
 
 <style>
   .section-heading {
-    max-width: 650px;
+    max-width: 680px;
   }
 
   .text-center {
-    margin: 0 auto 38px;
+    margin: 0 auto 46px;
     text-align: center;
   }
 
   h2 {
     margin-bottom: 14px;
-    font-size: clamp(2rem, 3.6vw, 3.15rem);
-    letter-spacing: -0.05em;
+    font-size: clamp(2.1rem, 3.8vw, 3.25rem);
   }
 
   p {
     color: var(--muted);
-    font-size: 1.05rem;
+    font-size: 1.04rem;
+    margin-bottom: 0;
   }
 
   @media (max-width: 650px) {
     .text-center {
-      margin-bottom: 27px;
+      margin-bottom: 30px;
     }
   }
 </style>
-

@@ -1,7 +1,7 @@
 ---
 interface Props {
   href?: string;
-  variant?: 'green' | 'orange' | 'outline';
+  variant?: 'green' | 'orange' | 'outline' | 'light';
   class?: string;
   target?: string;
   rel?: string;
@@ -22,7 +22,8 @@ const {
 const variantClass = {
   green: '',
   orange: 'button-orange',
-  outline: 'button-outline'
+  outline: 'button-outline',
+  light: 'button-light'
 }[variant];
 
 const combinedClasses = `button ${variantClass} ${className}`.trim();
@@ -42,42 +43,48 @@ const combinedClasses = `button ${variantClass} ${className}`.trim();
 
 <style>
   .button {
-    min-height: 50px;
+    min-height: 52px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 9px;
-    padding: 0 22px;
+    gap: 10px;
+    padding: 0 24px;
     border: 0;
     border-radius: 999px;
     background: var(--green);
     color: white;
-    font: 700 0.94rem "DM Sans", sans-serif;
+    font: 600 0.94rem var(--font-sans);
     cursor: pointer;
     text-decoration: none;
-    transition: transform 0.18s ease, background 0.18s ease, box-shadow 0.18s ease;
+    transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, border-color 0.2s ease;
   }
 
   .button:hover {
     transform: translateY(-2px);
     background: var(--ink);
-    box-shadow: 0 9px 22px rgba(24, 61, 53, 0.18);
+    box-shadow: 0 12px 26px rgba(22, 51, 44, 0.18);
   }
 
   .button :global(svg) {
     width: 18px;
     height: 18px;
+    transition: transform 0.2s ease;
+  }
+
+  .button:hover :global(svg) {
+    transform: translateX(2px);
   }
 
   .button-outline {
-    background: transparent;
+    background: rgba(255, 253, 249, 0.72);
     color: var(--ink);
-    border: 1px solid rgba(24, 61, 53, 0.22);
+    border: 1px solid rgba(22, 51, 44, 0.2);
   }
 
   .button-outline:hover {
     color: white;
     background: var(--ink);
+    border-color: var(--ink);
   }
 
   .button-orange {
@@ -85,7 +92,17 @@ const combinedClasses = `button ${variantClass} ${className}`.trim();
   }
 
   .button-orange:hover {
-    background: #d96348;
+    background: var(--orange-hover);
+    box-shadow: 0 12px 26px rgba(224, 109, 79, 0.28);
+  }
+
+  .button-light {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .button-light:hover {
+    background: #fff2ea;
+    color: var(--ink);
   }
 </style>
-

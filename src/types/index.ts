@@ -1,3 +1,5 @@
+import type { ImageMetadata } from 'astro';
+
 export interface NavItem {
   label: string;
   href: string;
@@ -5,9 +7,12 @@ export interface NavItem {
 
 export interface ServiceItem {
   id: string;
+  tag: string;
   title: string;
   description: string;
   icon: 'stethoscope' | 'vaccine' | 'bath' | 'shield-heart';
+  image: ImageMetadata;
+  imageAlt: string;
 }
 
 export interface BookingStep {
@@ -44,4 +49,3 @@ export interface SiteConfig {
     socials: string;
   };
 }
-

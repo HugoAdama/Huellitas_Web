@@ -16,17 +16,18 @@ const { class: className = '', center = false } = Astro.props;
     margin-bottom: 16px;
     display: inline-flex;
     align-items: center;
-    gap: 9px;
+    gap: 10px;
     color: var(--green);
-    font-size: 0.77rem;
+    font-size: 0.76rem;
     font-weight: 700;
-    letter-spacing: 0.11em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
   }
 
   .eyebrow::before {
-    width: 24px;
+    width: 26px;
     height: 2px;
+    border-radius: 999px;
     content: "";
     background: var(--orange);
   }
@@ -35,4 +36,3 @@ const { class: className = '', center = false } = Astro.props;
     justify-content: center;
   }
 </style>
-

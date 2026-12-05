@@ -9,163 +9,160 @@ import Button from '../ui/Button.astro';
 import Eyebrow from '../ui/Eyebrow.astro';
 ---
 
-<section class="container contact reveal" id="contacto">
-  <div class="contact-main">
-    <Eyebrow class="contact-eyebrow">Estamos para orientarte</Eyebrow>
-    <h2>Conversemos sobre el cuidado de tu mascota.</h2>
-    <p class="contact-intro">
-      Escríbenos para consultar servicios, horarios disponibles y cómo llegar a nuestra clínica.
-    </p>
+<section class="container reveal" id="contacto">
+  <div class="contact">
+    <div class="contact-main">
+      <Eyebrow class="contact-eyebrow">Estamos para orientarte</Eyebrow>
+      <h2>Conversemos sobre el cuidado de tu mascota.</h2>
+      <p class="contact-intro">
+        Escríbenos para consultar servicios, horarios disponibles y cómo llegar a nuestra clínica.
+      </p>
 
-    <Button
-      href={siteConfig.contact.whatsappUrl}
-      variant="orange"
-      target="_blank"
-      rel="noopener noreferrer"
-    >
-      Escribir por WhatsApp
-      <ArrowRightIcon />
-    </Button>
-  </div>
+      <Button
+        href={siteConfig.contact.whatsappUrl}
+        variant="orange"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Escribir por WhatsApp
+        <ArrowRightIcon />
+      </Button>
+    </div>
 
-  <div class="contact-info">
-    {
-      contactChannels.map((channel) => (
-        <div class="contact-item">
-          <div class="item-header">
-            <span class="item-icon" aria-hidden="true">
-              {channel.icon === 'map-pin' && <MapPinIcon size={18} />}
-              {channel.icon === 'clock' && <ClockIcon size={18} />}
-              {channel.icon === 'whatsapp' && <WhatsAppIcon size={18} />}
-              {channel.icon === 'camera' && <CameraIcon size={18} />}
-            </span>
-            <strong>{channel.label}</strong>
-          </div>
-          {channel.href ? (
-            <a href={channel.href} target="_blank" rel="noopener noreferrer" class="item-link">
+    <div class="contact-info">
+      {
+        contactChannels.map((channel) => (
+          <div class="contact-item">
+            <div class="item-header">
+              <span class="item-icon" aria-hidden="true">
+                {channel.icon === 'map-pin' && <MapPinIcon size={18} />}
+                {channel.icon === 'clock' && <ClockIcon size={18} />}
+                {channel.icon === 'whatsapp' && <WhatsAppIcon size={18} />}
+                {channel.icon === 'camera' && <CameraIcon size={18} />}
+              </span>
+              <strong>{channel.label}</strong>
+            </div>
+            {channel.href ? (
+              <a href={channel.href} target="_blank" rel="noopener noreferrer" class="item-link">
+                <span>{channel.value}</span>
+              </a>
+            ) : (
               <span>{channel.value}</span>
-            </a>
-          ) : (
-            <span>{channel.value}</span>
-          )}
-        </div>
-      ))
-    }
+            )}
+          </div>
+        ))
+      }
+    </div>
   </div>
 </section>
 
 <style>
   .contact {
-    margin-bottom: 70px;
-    padding: 48px 52px;
+    margin-bottom: 72px;
+    padding: 52px 54px;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 36px;
+    grid-template-columns: 1fr 1.05fr;
+    gap: 40px;
     align-items: center;
-    border-radius: 28px;
-    background: var(--ink);
-    color: white;
-  }
-
-  .contact-main :global(.contact-eyebrow) {
-    color: #ffb99e;
-  }
-
-  .contact-main :global(.contact-eyebrow)::before {
-    background: #ffb99e;
+    border-radius: 32px;
+    background: linear-gradient(135deg, var(--sand) 0%, #e5ede6 100%);
+    border: 1px solid var(--line);
+    color: var(--ink);
   }
 
   h2 {
     margin-bottom: 12px;
     font-size: clamp(2rem, 3.5vw, 3rem);
-    letter-spacing: -0.05em;
   }
 
   .contact-intro {
     max-width: 470px;
-    color: rgba(255, 255, 255, 0.75);
-    margin-bottom: 24px;
+    color: var(--muted);
+    margin-bottom: 26px;
     font-size: 1rem;
   }
 
   .contact-info {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 12px;
+    gap: 14px;
   }
 
   .contact-item {
-    min-height: 94px;
-    padding: 16px;
-    border: 1px solid rgba(255, 255, 255, 0.17);
-    border-radius: 17px;
-    background: rgba(255, 255, 255, 0.06);
+    min-height: 102px;
+    padding: 18px;
+    border: 1px solid rgba(22, 51, 44, 0.08);
+    border-radius: 20px;
+    background: rgba(255, 253, 249, 0.9);
     display: flex;
     flex-direction: column;
     justify-content: center;
+    box-shadow: var(--shadow-sm);
   }
 
   .item-header {
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 9px;
     margin-bottom: 6px;
-    color: #ffd4bc;
+    color: var(--green);
   }
 
   .item-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #ffd4bc;
+    width: 30px;
+    height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: var(--mint);
+    color: var(--green);
   }
 
   .contact-item strong {
     font-size: 0.85rem;
     font-weight: 700;
+    color: var(--ink);
   }
 
   .contact-item span {
-    color: rgba(255, 255, 255, 0.78);
-    font-size: 0.82rem;
-    line-height: 1.4;
+    color: var(--muted);
+    font-size: 0.84rem;
+    line-height: 1.45;
   }
 
   .item-link {
     color: inherit;
     text-decoration: none;
-    transition: color 0.15s ease;
   }
 
   .item-link:hover span {
-    color: white;
+    color: var(--ink);
     text-decoration: underline;
   }
 
-  @media (max-width: 900px) {
+  @media (max-width: 960px) {
     .contact {
       padding: 38px;
+      grid-template-columns: 1fr;
+      gap: 28px;
     }
   }
 
   @media (max-width: 650px) {
     .contact {
       margin-bottom: 48px;
-      padding: 27px 21px;
-      grid-template-columns: 1fr;
-      gap: 22px;
-      border-radius: 22px;
+      padding: 28px 20px;
+      border-radius: 24px;
     }
 
     .contact-info {
       grid-template-columns: 1fr;
-      gap: 9px;
+      gap: 10px;
     }
 
     .contact-item {
-      min-height: 76px;
-      padding: 13px;
+      min-height: 82px;
+      padding: 15px;
     }
   }
 </style>
-
